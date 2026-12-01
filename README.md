@@ -1,5 +1,8 @@
 # agent-skills
 
+[![外部收藏檢查](https://github.com/iankingh/agent-skills/actions/workflows/check-externals.yml/badge.svg?branch=main)](https://github.com/iankingh/agent-skills/actions/workflows/check-externals.yml)
+[![YouTube 筆記工具測試](https://github.com/iankingh/agent-skills/actions/workflows/check-yt-video-to-notes.yml/badge.svg?branch=main)](https://github.com/iankingh/agent-skills/actions/workflows/check-yt-video-to-notes.yml)
+
 A collection of AI agent skills I use, build, and discover.
 
 收錄自己常用、自製或改編的 AI agent skills，以及網路上探索收集的技能資源。技能內容以繁體中文為主，每個 skill 使用獨立資料夾保存完整指令與相關檔案。
@@ -34,30 +37,35 @@ externals.yaml               # 關注的子目錄、必要檔案與收藏資訊
 
 ## 技能索引
 
+### Obsidian 筆記管理
+
 | Skill | 用途 | 來源 |
 | --- | --- | --- |
 | [obsidian-note-refiner](skills/obsidian-note-refiner/SKILL.md) | 依筆記類型整理指定 Obsidian Vault 的既有筆記，判斷輕修、重整或跳過，維持屬性規格、來源及雙向連結。 | 自製，共用版本 |
 | [obsidian-literature-note-refiner](skills/obsidian-literature-note-refiner/SKILL.md) | 整理既有 Obsidian 文獻筆記的摘要、來源、作者、屬性、Markdown 與關聯導航；不處理新素材建頁或檔名批次分類。 | 自製，共用版本 |
-| [obsidian-permanent-note-refiner](skills/obsidian-permanent-note-refiner/SKILL.md) | 整理既有永久筆記，收斂成單一概念，核對成熟度、來源及雙向連結。 | 自製，共用版本 |
-| [literature-organizer](skills/literature-organizer/SKILL.md) | 依指定 Vault 慣例整理文獻筆記檔名、匯出識別碼、主題分類及重複候選，核對原稿並修復受影響連結。 | 自製，共用版本 |
-| [tutor-setup](skills/tutor-setup/SKILL.md) | 將文件或程式碼轉成可追溯的學習筆記與練習，核對 PDF 圖表、章節索引與原文證據 | 自製，共用版本 |
 | [obsidian-literature-note-enricher](skills/obsidian-literature-note-enricher/SKILL.md) | 補讀文獻、圖表與影片來源，核對作者、日期及實際閱讀範圍，區分原作、查核與整理者補充 | 自製，共用版本 |
-| [code-review-workflow](skills/code-review-workflow/SKILL.md) | 依變更風險審查程式碼，驗證具體缺陷、去除重複意見並讓修正後複查收斂 | 自製 |
-| [skill-research](skills/skill-research/SKILL.md) | 依工作需求搜尋與比較 Agent Skills，核對適配性、觸發重疊、維護證據、相依與資料流向，提出有來源的採用建議 | 自製 |
-| [git-commit-content](skills/git-commit-content/SKILL.md) | 根據實際 Git 變更，產生、修改或檢查繁體中文提交訊息，區分 Conventional Commits 規格、專案規則與文字偏好 | 自製 |
-| [obsidian-cli](skills/obsidian-cli/SKILL.md) | 操作指定 Vault，核對附件與 ZIP 的正式內容對照，依授權清理並修復連結 | 自製，共用版本 |
+| [literature-organizer](skills/literature-organizer/SKILL.md) | 依指定 Vault 慣例整理文獻筆記檔名、匯出識別碼、主題分類及重複候選，核對原稿並修復受影響連結。 | 自製，共用版本 |
+| [obsidian-permanent-note-refiner](skills/obsidian-permanent-note-refiner/SKILL.md) | 整理既有永久筆記，收斂成單一概念，核對成熟度、來源及雙向連結。 | 自製，共用版本 |
 | [obsidian-journal-note-refiner](skills/obsidian-journal-note-refiner/SKILL.md) | 整理及還原歷史日誌，按內容去重，保留原日期、任務與計分狀態 | 自製，共用版本 |
+| [obsidian-zettelkasten](skills/obsidian-zettelkasten/SKILL.md) | 整理文獻、永久筆記與 MOC，管理屬性及雙向連結；整套課程先沿用目的地課程結構分流 | 自製，共用版本 |
+| [obsidian-cli](skills/obsidian-cli/SKILL.md) | 操作指定 Vault，核對附件與 ZIP 的正式內容對照，依授權清理並修復連結 | 自製，共用版本 |
+
+### 媒體筆記與學習
+
+| Skill | 用途 | 來源 |
+| --- | --- | --- |
 | [ig-post-to-notes](skills/ig-post-to-notes/SKILL.md) | 整理 Instagram 單篇貼文與完整輪播，保留來源與提示詞；依要求存入 Obsidian | 自製，共用版本 |
 | [yt-video-to-notes](skills/yt-video-to-notes/SKILL.md) | 將 YouTube 影片或播放清單轉成資料夾中的繁中 Markdown，單支一篇、清單建立總覽與章節；提供音訊長度核對、逐字稿分段、時間戳、繁中檢查與續作工具 | 自製，共用版本 |
-| [obsidian-zettelkasten](skills/obsidian-zettelkasten/SKILL.md) | 整理文獻、永久筆記與 MOC，管理屬性及雙向連結；整套課程先沿用目的地課程結構分流 | 自製，共用版本 |
+| [tutor-setup](skills/tutor-setup/SKILL.md) | 將文件或程式碼轉成可追溯的學習筆記與練習，核對 PDF 圖表、章節索引與原文證據 | 自製，共用版本 |
 
-### 前端開發技能
+### 開發與技能研究
 
-[frontend-workflow](skills/frontend-workflow/SKILL.md) 將 CodeLove 文章的五個主題整理成一個可獨立使用的繁中技能。設計頁面時可選擇視覺方向與設計系統，開發元件時可選擇規格、互動測試或送審前檢查。[文章來源](https://codelove.tw/@tony/post/qEk7M3)
-
-```text
-使用 $frontend-workflow 幫訂單表格設計排序互動，寫出元件規格與驗收條件。
-```
+| Skill | 用途 | 來源 |
+| --- | --- | --- |
+| [frontend-workflow](skills/frontend-workflow/SKILL.md) | 選擇頁面的視覺方向與設計系統、撰寫元件規格、補上互動測試，或在送審前檢查前端變更。 | 依 [CodeLove 文章](https://codelove.tw/@tony/post/qEk7M3) 的五個主題重新撰寫 |
+| [code-review-workflow](skills/code-review-workflow/SKILL.md) | 依變更風險審查程式碼，驗證具體缺陷、去除重複意見並讓修正後複查收斂 | 自製 |
+| [git-commit-content](skills/git-commit-content/SKILL.md) | 根據實際 Git 變更，產生、修改或檢查繁體中文提交訊息，區分 Conventional Commits 規格、專案規則與文字偏好 | 自製 |
+| [skill-research](skills/skill-research/SKILL.md) | 依工作需求搜尋與比較 Agent Skills，核對適配性、觸發重疊、維護證據、相依與資料流向，提出有來源的採用建議 | 自製 |
 
 ## 使用方式
 
@@ -79,9 +87,15 @@ else
 fi
 ```
 
-安裝其他技能時，將 `skill_name` 改為上表對應的資料夾名稱。Obsidian、IG 與 YT 共用版不預設個人筆記庫路徑；使用時指定目的地，分類、附件與備份政策沿用目標 Vault 的 `AGENTS.md` 或既有要求。Obsidian 相關技能可獨立使用，也可一併安裝；不需要同時安裝私人 Vault 的其他技能。
+安裝其他技能時，將 `skill_name` 改為「技能索引」中的資料夾名稱。Obsidian、IG 與 YT 共用版不預設個人筆記庫路徑；使用時指定目的地，分類、附件與備份政策沿用目標 Vault 的 `AGENTS.md` 或既有要求。Obsidian 相關技能可獨立使用，也可一併安裝；不需要同時安裝私人 Vault 的其他技能。
 
 ### 呼叫範例
+
+以下範例用訂單表格示範如何要求元件規格。
+
+```text
+使用 $frontend-workflow 幫訂單表格設計排序互動，寫出元件規格與驗收條件。
+```
 
 依需求尋找或比較技能：
 
@@ -204,6 +218,12 @@ python3 -m venv .venv
 - **外部收藏**：以 `.gitmodules` 記錄來源，透過 Git 鎖定各 submodule 的上游 commit。`externals.yaml` 記錄關注的子目錄、必要檔案、用途、收藏理由與試用狀態。各 submodule 保留上游原有的路徑、檔案、授權與署名。
 - **來源標示**：區分自製、改編與外部收藏；未實際試用的項目標示「待試用」，不宣稱已驗證。
 
+## 授權
+
+本專案的原創技能、程式與文件採用 MIT 授權。重用或散布時，請隨副本保留著作權與授權聲明。[授權全文](LICENSE)
+
+`external/` 下各專案依各自的上游授權條款使用。改編技能中的第三方素材保留原作者的權利與署名，使用時請查閱該技能標示的來源與授權。
+
 ## 外部收藏
 
 在 repo 根目錄用 `checkout` 下載鎖定版本。整個專案的收藏會完整展開，指定子目錄的收藏只展開對應的技能或外掛。各項路徑見[外部同步說明](docs/external-sync.md)。安裝與相依工具請依原始專案文件操作。
@@ -223,7 +243,7 @@ python3 -m venv .venv
 | [ub-mode](https://github.com/unclebob/ub-mode/tree/3da62bf3fcfd2034de41f30d920d2739e566171f) | 強調 TDD、重構與品質檢查的工程紀律 Skill，結合 Crapper、Dryer、Mutator 檢視複雜度、重複與測試品質 | 將「先做對行為、再改善結構」整理成可重複使用的開發流程，適合研究如何把品質要求轉成具體檢查 | 待試用 | [3da62bf](https://github.com/unclebob/ub-mode/commit/3da62bf3fcfd2034de41f30d920d2739e566171f) |
 | [pstack](https://github.com/cursor/plugins/tree/0b46ec399d55f2829e88822998f53b84944837d3/pstack) | 以 `/poteto-mode` 串接任務規劃、開發、驗證與多代理協作的工作流外掛；主要使用環境為 Cursor，另有官方 Claude Code 適配說明 | 依任務選擇工作流程，並把設計、平行探索、審查與實際驗證串在一起，適合研究完整的代理工作流 | 待試用 | [0b46ec3](https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3) |
 | [frontend-design](https://github.com/anthropics/skills/tree/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design) | Anthropic 的前端設計技能，從使用情境選定視覺方向，再落實於字體、配色、動效與版面 | 適合參考設計簡報如何轉成具體的介面選擇 | 待試用 | [41bbe19](https://github.com/anthropics/skills/commit/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f) |
-| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/2de1134dc4d1cfe112934611ae5803ae17a1bd7e) | 依產品類型與技術棧搜尋設計風格、配色、字體搭配及 UX 指引，產生設計系統 | 可查閱設計建議背後的資料、搜尋程式與平台範本，研究同一套規範如何套用到不同介面 | 待試用 | [2de1134](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/2de1134dc4d1cfe112934611ae5803ae17a1bd7e) |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/2de1134dc4d1cfe112934611ae5803ae17a1bd7e) | 依產品類型與技術棧搜尋設計風格、配色、字體搭配及 UX 指引，產生設計系統 | 可查閱設計建議背後的資料、搜尋程式與平台範本，研究同一套規範如何套用到不同介面 | 已試用 UX 查詢（2de1134）。查「排序欄首 鍵盤導覽」得到 0 筆，改用 `keyboard navigation` 找到可用於驗收的指引：用 Tab 依畫面順序移動，確認每個操作項目的焦點都清楚可見。 | [2de1134](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/2de1134dc4d1cfe112934611ae5803ae17a1bd7e) |
 | [pre-review-checklist](https://github.com/talisik-ai/claude-skills/tree/88af058145c54f7d863d106d4f736426a64e3061/packages/skills/pre-review-checklist) | Talisik 的 PR 送審前檢查清單，逐項檢查變更並列出需要修正的問題 | 可作為交給 QA 或技術負責人前的自查範本 | 待試用 | [88af058](https://github.com/talisik-ai/claude-skills/commit/88af058145c54f7d863d106d4f736426a64e3061) |
 | [frontend-spec](https://github.com/talisik-ai/claude-skills/tree/60e3d38c30fccbf2d0e88c095b0fdbd91eb439b5/packages/skills/frontend-spec) | Talisik 的前端元件規格技能，將需求整理成 TypeScript 介面與使用範例 | 方便在實作前核對元件的輸入、使用方式與預期行為 | 待試用 | [60e3d38](https://github.com/talisik-ai/claude-skills/commit/60e3d38c30fccbf2d0e88c095b0fdbd91eb439b5) |
 | [test-generator](https://github.com/TerminalSkills/skills/tree/33b765f0904561257112a98d21df5383a6e77113/skills/test-generator) | 依既有程式產生測試，支援 Jest 與 Vitest，涵蓋邊界案例、斷言與相依模擬 | 作為 CodeLove 文中 Test Gen 範例的替代技能，有可追蹤的 Git 上游 | 待試用 | [33b765f](https://github.com/TerminalSkills/skills/commit/33b765f0904561257112a98d21df5383a6e77113) |
@@ -238,7 +258,7 @@ python3 -m venv .venv
 
 ### 更新外部專案
 
-每週一台北時間 **09:17** 檢查上游（UTC 01:17），也可以在 GitHub Actions 的 **Sync external projects** 手動執行。有新版本時會建立或更新 `codex/sync-external-skills` PR，提交 submodule 的鎖定版本與 README 表格供審查。子目錄收藏只在上游提交影響該路徑時更新。
+每週一台北時間 **09:17** 檢查上游（UTC 01:17），也可以在 GitHub Actions 的 [Sync external projects](https://github.com/iankingh/agent-skills/actions/workflows/sync-externals.yml) 手動執行。有新版本時會建立或更新 `codex/sync-external-skills` PR，提交 submodule 的鎖定版本與 README 表格供審查。子目錄收藏只在上游提交影響該路徑時更新。
 
 本機操作需 Git 與 Python 3.10 以上。從乾淨的 Git 工作目錄執行，`update` 有變更時會建立同步提交：
 
