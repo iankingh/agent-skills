@@ -35,7 +35,7 @@ sources:
       - src/ui-ux-pro-max/scripts/search.py
     description: 依產品類型與技術棧搜尋設計風格、配色、字體搭配及 UX 指引，產生設計系統
     reason: 可查閱設計建議背後的資料、搜尋程式與平台範本，研究同一套規範如何套用到不同介面
-    trial_status: 待試用
+    trial_status: 已試用 UX 查詢（2de1134）。查「排序欄首 鍵盤導覽」得到 0 筆，改用 `keyboard navigation` 找到可用於驗收的指引：用 Tab 依畫面順序移動，確認每個操作項目的焦點都清楚可見。
   - name: pre-review-checklist
     path: packages/skills/pre-review-checklist
     required_files:
