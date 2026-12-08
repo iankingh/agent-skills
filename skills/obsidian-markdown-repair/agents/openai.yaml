@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian Markdown Repair"
+  short_description: "診斷並修復 Obsidian 筆記的 Markdown 破版問題"
+  default_prompt: "Use $obsidian-markdown-repair to diagnose and repair the broken formatting in this Obsidian note."

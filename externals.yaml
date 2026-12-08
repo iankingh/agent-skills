@@ -66,3 +66,90 @@ sources:
     description: Matt Pocock 的工程技能集，涵蓋需求釐清、測試驅動開發與程式架構改善
     reason: 可參考如何用提問釐清設計決策，再把需求拆成可逐步測試與實作的工作
     trial_status: 待試用
+  - name: impeccable
+    path: .agents/skills/impeccable
+    required_files:
+      - SKILL.md
+      - scripts/impeccable
+      - scripts/engine-checksums.txt
+    description: Paul Bakaus 的前端與產品介面設計技能，涵蓋設計方向、介面調整、視覺審查與品質檢查
+    reason: 對應本機安裝的 Codex 技能，保存設計參考與上游工具入口
+    trial_status: 待試用
+  - name: web-design-guidelines
+    path: skills/web-design-guidelines
+    required_files:
+      - SKILL.md
+      - references/command.md
+    description: Vercel Labs 的網頁介面規範審查技能，檢查可及性、互動、表單及顯示問題
+    reason: 可對照上游規則審查前端程式碼，並依檔案位置回報問題
+    trial_status: 待試用
+  - name: understand-anything
+    path: .
+    required_files:
+      - README.md
+      - LICENSE
+      - understand-anything-plugin/package.json
+      - understand-anything-plugin/skills/understand/SKILL.md
+      - understand-anything-plugin/skills/understand-chat/SKILL.md
+      - understand-anything-plugin/skills/understand-dashboard/SKILL.md
+      - understand-anything-plugin/skills/understand-diff/SKILL.md
+      - understand-anything-plugin/skills/understand-domain/SKILL.md
+      - understand-anything-plugin/skills/understand-explain/SKILL.md
+      - understand-anything-plugin/skills/understand-onboard/SKILL.md
+    description: 以程式碼知識圖譜查看架構、模組關係、變更影響與業務流程，支援導覽與問答
+    reason: 保留本機安裝的七個入口，以及共用的圖譜、儀表板與分析套件
+    trial_status: 待試用
+  - name: obsidian-skills
+    path: plugins/obsidian
+    required_files:
+      - README.md
+      - LICENSE
+      - skills/defuddle/SKILL.md
+      - skills/json-canvas/SKILL.md
+      - skills/obsidian-bases/SKILL.md
+      - skills/obsidian-markdown/SKILL.md
+    description: Obsidian 官方技能集，收錄本機已有的 Defuddle 網頁擷取、JSON Canvas、Bases 與 Obsidian Markdown
+    reason: 將本機筆記庫的技能對應回官方來源，保留規格範例及相關參考
+    trial_status: 待試用
+  - name: mermaid-visualizer
+    path: mermaid-visualizer
+    required_files:
+      - SKILL.md
+      - references/syntax-rules.md
+    description: Axton 的 Mermaid 圖表技能，將文字整理成流程圖、架構圖、心智圖等
+    reason: 對應本機安裝的 Mermaid 技能，保留語法參考
+    trial_status: 待試用
+  - name: tutor
+    path: skills/tutor
+    required_files:
+      - SKILL.md
+      - references/quiz-rules.md
+    description: bevibing 的 StudyVault 互動問答技能，按概念安排測驗、複習並追蹤熟練度
+    reason: 保留本機問答技能的上游來源，可搭配既有 StudyVault
+    trial_status: 待試用
+  - name: mattpocock-skills-archive
+    path: .
+    fixed_commit: 2ab958093e83e0ec752e6c1c5932da465bf23e0c
+    required_files:
+      - README.md
+      - LICENSE
+      - skills/in-progress/batch-grill-me/SKILL.md
+      - skills/deprecated/design-an-interface/SKILL.md
+      - skills/personal/edit-article/SKILL.md
+      - skills/personal/obsidian-vault/SKILL.md
+      - skills/deprecated/qa/SKILL.md
+      - skills/deprecated/request-refactor-plan/SKILL.md
+      - skills/engineering/resolving-merge-conflicts/SKILL.md
+      - skills/deprecated/ubiquitous-language/SKILL.md
+      - skills/productivity/writing-great-skills/SKILL.md
+    description: Matt Pocock 技能集的歷史版本，包含 batch-grill-me 及 Skills Manager 收藏的八個舊技能
+    reason: 本機技能來自這個 commit，主線版本已沒有這九個技能的原路徑
+    trial_status: 待試用
+  - name: skills-manager-examples
+    path: skills
+    required_files:
+      - code-review-pro/SKILL.md
+      - offline-architecture-guide/SKILL.md
+    description: Skills Manager 專案提供的程式碼審查與離線架構技能範例
+    reason: 本機 Skills Manager 收藏的兩份範例可追溯至原專案
+    trial_status: 待試用

@@ -12,13 +12,15 @@ A collection of AI agent skills I use, build, and discover.
 技能集中在 `skills/`，沿用 [OpenAI Skills](https://github.com/openai/skills) 與 [Anthropic Skills](https://github.com/anthropics/skills) 官方技能庫的收錄方式。外部專案以 Git submodule 放在 `external/`。
 
 ```text
+README.md                    # 技能索引、安裝與收錄方式
 AGENTS.md                    # 專案代理工作規則
 skills/
 └── <skill-name>/
-    ├── SKILL.md
+    ├── SKILL.md             # 技能的適用情境與工作流程
     ├── agents/openai.yaml   # 選用：技能的顯示、呼叫與相依設定
     ├── scripts/             # 選用：技能使用的程式
     ├── references/          # 選用：補充文件
+    ├── tests/               # 選用：技能專用測試
     └── assets/              # 選用：範本與資源
 external/
 ├── ub-mode/                 # unclebob/ub-mode submodule
@@ -28,12 +30,28 @@ external/
 ├── pre-review-checklist/   # Talisik 的 PR 送審前檢查清單
 ├── frontend-spec/          # Talisik 的元件規格技能
 ├── test-generator/         # TerminalSkills 的測試產生技能
-└── mattpocock-skills/      # Matt Pocock 的工程技能集
+├── mattpocock-skills/      # Matt Pocock 的工程技能集
+├── mattpocock-skills-archive/ # 本機保留的 Matt Pocock 歷史技能
+├── impeccable/            # Impeccable 的 Codex 技能
+├── web-design-guidelines/ # Vercel 的介面審查規範
+├── understand-anything/   # 程式碼知識圖譜與儀表板
+├── obsidian-skills/       # Obsidian 官方技能
+├── mermaid-visualizer/    # Axton 的 Mermaid 圖表技能
+├── tutor/                 # StudyVault 互動問答
+└── skills-manager-examples/ # Skills Manager 的兩份範例技能
 .gitmodules                  # Submodule 來源、路徑與追蹤分支
 externals.yaml               # 關注的子目錄、必要檔案與收藏資訊
+docs/
+├── README.md                # 維護文件入口
+├── external-sync.md         # 版本同步、校驗與失敗處理
+└── verification/           # 過往校驗紀錄
+scripts/sync_externals.py    # 外部收藏同步與校驗工具
+requirements-sync.txt        # 同步工具的 Python 依賴
+tests/                       # 外部同步工具測試
+.github/workflows/           # 外部同步排程、校驗與 YT 工具測試
 ```
 
-目前自製內容都是技能。未來收錄自製的獨立子代理時，本專案使用根目錄 `agents/<工具名稱>/` 保存定義，有實際內容才建立資料夾。這裡的 `skills/` 與未來的 `agents/` 是內容庫的收錄位置，實際安裝與載入位置依目標工具文件操作。維護本專案時，遵循 [AGENTS.md](AGENTS.md) 的作業規則。
+目前自製內容都是技能。未來收錄自製的獨立子代理時，本專案使用根目錄 `agents/<工具名稱>/` 保存定義，有實際內容才建立資料夾。這裡的 `skills/` 與未來的 `agents/` 是內容庫的收錄位置，實際安裝與載入位置依目標工具文件操作。維護本專案時，請參考 [專案作業規則](AGENTS.md) 與 [維護文件](docs/README.md)。
 
 ## 技能索引
 
@@ -49,19 +67,24 @@ externals.yaml               # 關注的子目錄、必要檔案與收藏資訊
 | [obsidian-journal-note-refiner](skills/obsidian-journal-note-refiner/SKILL.md) | 整理及還原歷史日誌，按內容去重，保留原日期、任務與計分狀態 | 自製，共用版本 |
 | [obsidian-zettelkasten](skills/obsidian-zettelkasten/SKILL.md) | 整理文獻、永久筆記與 MOC，管理屬性及雙向連結；整套課程先沿用目的地課程結構分流 | 自製，共用版本 |
 | [obsidian-cli](skills/obsidian-cli/SKILL.md) | 操作指定 Vault，核對附件與 ZIP 的正式內容對照，依授權清理並修復連結 | 自製，共用版本 |
+| [obsidian-markdown-repair](skills/obsidian-markdown-repair/SKILL.md) | 局部修復 Markdown 破版、wiki 連結或 Dataview 行內程式碼衝突，附 Ruby 檢查與修復工具 | 自製，由 Vault 版移植 |
+| [obsidian-review](skills/obsidian-review/SKILL.md) | 回顧週誌、月誌及遷移一般待辦，沿用目的地的模板、配額與計分規則 | 自製，由 Vault 版移植 |
 
 ### 媒體筆記與學習
 
 | Skill | 用途 | 來源 |
 | --- | --- | --- |
 | [ig-post-to-notes](skills/ig-post-to-notes/SKILL.md) | 整理 Instagram 單篇貼文與完整輪播，保留來源與提示詞；依要求存入 Obsidian | 自製，共用版本 |
+| [image-reader](skills/image-reader/SKILL.md) | 轉寫圖片文字與程式碼、解讀圖表或流程，依需要整理成筆記 | 自製，由 Vault 版移植 |
 | [yt-video-to-notes](skills/yt-video-to-notes/SKILL.md) | 將 YouTube 影片或播放清單轉成資料夾中的繁中 Markdown，單支一篇、清單建立總覽與章節；提供音訊長度核對、逐字稿分段、時間戳、繁中檢查與續作工具 | 自製，共用版本 |
+| [obsidian-video-cornell-timeline](skills/obsidian-video-cornell-timeline/SKILL.md) | 把既有影片重點轉成 Obsidian 康乃爾筆記，對照提示欄、筆記欄與已核對的 YouTube 時間軸 | 自製，由 Vault 版移植 |
 | [tutor-setup](skills/tutor-setup/SKILL.md) | 將文件或程式碼轉成可追溯的學習筆記與練習，核對 PDF 圖表、章節索引與原文證據 | 自製，共用版本 |
 
 ### 開發與技能研究
 
 | Skill | 用途 | 來源 |
 | --- | --- | --- |
+| [ai-project-layout](skills/ai-project-layout/SKILL.md) | 建立或整理 AI 協作目錄、`AGENTS.md`、維護文件與技能索引，依專案用途補上 API、外部依賴或決策紀錄。 | 自製 |
 | [frontend-workflow](skills/frontend-workflow/SKILL.md) | 選擇頁面的視覺方向與設計系統、撰寫元件規格、補上互動測試，或在送審前檢查前端變更。 | 依 [CodeLove 文章](https://codelove.tw/@tony/post/qEk7M3) 的五個主題重新撰寫 |
 | [code-review-workflow](skills/code-review-workflow/SKILL.md) | 依變更風險審查程式碼，驗證具體缺陷、去除重複意見並讓修正後複查收斂 | 自製 |
 | [git-commit-content](skills/git-commit-content/SKILL.md) | 根據實際 Git 變更，產生、修改或檢查繁體中文提交訊息，區分 Conventional Commits 規格、專案規則與文字偏好 | 自製 |
@@ -234,7 +257,7 @@ python3 -m venv .venv
 .venv/bin/python -B scripts/sync_externals.py checkout
 ```
 
-下表由 `externals.yaml` 與 Git index 的 submodule 版本產生。中文介紹、收藏理由與試用狀態請修改 YAML，再執行 `render`。
+下表由 `externals.yaml` 與 Git index 的 submodule 版本產生。中文介紹、收藏理由與試用狀態請修改 YAML，再執行 `render`。外部技能集包含多個入口時，可在維護文件查到本機使用的技能名稱、上游路徑與歷史收藏範圍。[外部來源與收錄範圍](docs/external-sync.md#本機技能對應的外部來源)
 
 <!-- EXTERNALS:START -->
 
@@ -248,6 +271,14 @@ python3 -m venv .venv
 | [frontend-spec](https://github.com/talisik-ai/claude-skills/tree/60e3d38c30fccbf2d0e88c095b0fdbd91eb439b5/packages/skills/frontend-spec) | Talisik 的前端元件規格技能，將需求整理成 TypeScript 介面與使用範例 | 方便在實作前核對元件的輸入、使用方式與預期行為 | 待試用 | [60e3d38](https://github.com/talisik-ai/claude-skills/commit/60e3d38c30fccbf2d0e88c095b0fdbd91eb439b5) |
 | [test-generator](https://github.com/TerminalSkills/skills/tree/33b765f0904561257112a98d21df5383a6e77113/skills/test-generator) | 依既有程式產生測試，支援 Jest 與 Vitest，涵蓋邊界案例、斷言與相依模擬 | 作為 CodeLove 文中 Test Gen 範例的替代技能，有可追蹤的 Git 上游 | 待試用 | [33b765f](https://github.com/TerminalSkills/skills/commit/33b765f0904561257112a98d21df5383a6e77113) |
 | [mattpocock-skills](https://github.com/mattpocock/skills/tree/3744ea927a04433bce380acf70dcb4e7aa18c217) | Matt Pocock 的工程技能集，涵蓋需求釐清、測試驅動開發與程式架構改善 | 可參考如何用提問釐清設計決策，再把需求拆成可逐步測試與實作的工作 | 待試用 | [3744ea9](https://github.com/mattpocock/skills/commit/3744ea927a04433bce380acf70dcb4e7aa18c217) |
+| [impeccable](https://github.com/pbakaus/impeccable/tree/1fa36c1d1b478d7bb3bc8ec51c9a5e94ce2e7b61/.agents/skills/impeccable) | Paul Bakaus 的前端與產品介面設計技能，涵蓋設計方向、介面調整、視覺審查與品質檢查 | 對應本機安裝的 Codex 技能，保存設計參考與上游工具入口 | 待試用 | [1fa36c1](https://github.com/pbakaus/impeccable/commit/1fa36c1d1b478d7bb3bc8ec51c9a5e94ce2e7b61) |
+| [web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7/skills/web-design-guidelines) | Vercel Labs 的網頁介面規範審查技能，檢查可及性、互動、表單及顯示問題 | 可對照上游規則審查前端程式碼，並依檔案位置回報問題 | 待試用 | [53b6e3d](https://github.com/vercel-labs/agent-skills/commit/53b6e3ddf96b3fa83af97b1783ed805b582ad3a7) |
+| [understand-anything](https://github.com/Lum1104/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0) | 以程式碼知識圖譜查看架構、模組關係、變更影響與業務流程，支援導覽與問答 | 保留本機安裝的七個入口，以及共用的圖譜、儀表板與分析套件 | 待試用 | [b232f35](https://github.com/Lum1104/Understand-Anything/commit/b232f356446295e4eaa05b9b285e08ce5cd5e8a0) |
+| [obsidian-skills](https://github.com/obsidianmd/obsidian-skills/tree/9c9560a870fd490b0e1a847f2c8401a50e2d931d/plugins/obsidian) | Obsidian 官方技能集，收錄本機已有的 Defuddle 網頁擷取、JSON Canvas、Bases 與 Obsidian Markdown | 將本機筆記庫的技能對應回官方來源，保留規格範例及相關參考 | 待試用 | [9c9560a](https://github.com/obsidianmd/obsidian-skills/commit/9c9560a870fd490b0e1a847f2c8401a50e2d931d) |
+| [mermaid-visualizer](https://github.com/axtonliu/axton-obsidian-visual-skills/tree/e527abea65e5ea55f6eb8e39bfe351d7ee12ff8e/mermaid-visualizer) | Axton 的 Mermaid 圖表技能，將文字整理成流程圖、架構圖、心智圖等 | 對應本機安裝的 Mermaid 技能，保留語法參考 | 待試用 | [e527abe](https://github.com/axtonliu/axton-obsidian-visual-skills/commit/e527abea65e5ea55f6eb8e39bfe351d7ee12ff8e) |
+| [tutor](https://github.com/bevibing/tutor-skills/tree/a2c17b527d4ef5daf8425826b66952c9b43eea09/skills/tutor) | bevibing 的 StudyVault 互動問答技能，按概念安排測驗、複習並追蹤熟練度 | 保留本機問答技能的上游來源，可搭配既有 StudyVault | 待試用 | [a2c17b5](https://github.com/bevibing/tutor-skills/commit/a2c17b527d4ef5daf8425826b66952c9b43eea09) |
+| [mattpocock-skills-archive](https://github.com/mattpocock/skills/tree/2ab958093e83e0ec752e6c1c5932da465bf23e0c) | Matt Pocock 技能集的歷史版本，包含 batch-grill-me 及 Skills Manager 收藏的八個舊技能 | 本機技能來自這個 commit，主線版本已沒有這九個技能的原路徑 | 待試用 | [2ab9580](https://github.com/mattpocock/skills/commit/2ab958093e83e0ec752e6c1c5932da465bf23e0c) |
+| [skills-manager-examples](https://github.com/iankingh/skills-manager/tree/c15a76ecdcb86c8ae14a98cb3d15c52633e53409/skills) | Skills Manager 專案提供的程式碼審查與離線架構技能範例 | 本機 Skills Manager 收藏的兩份範例可追溯至原專案 | 待試用 | [c15a76e](https://github.com/iankingh/skills-manager/commit/c15a76ecdcb86c8ae14a98cb3d15c52633e53409) |
 
 <!-- EXTERNALS:END -->
 

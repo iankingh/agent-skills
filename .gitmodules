@@ -30,3 +30,35 @@
 	path = external/mattpocock-skills
 	url = https://github.com/mattpocock/skills.git
 	branch = main
+[submodule "impeccable"]
+	path = external/impeccable
+	url = https://github.com/pbakaus/impeccable.git
+	branch = main
+[submodule "web-design-guidelines"]
+	path = external/web-design-guidelines
+	url = https://github.com/vercel-labs/agent-skills.git
+	branch = main
+[submodule "understand-anything"]
+	path = external/understand-anything
+	url = https://github.com/Lum1104/Understand-Anything.git
+	branch = main
+[submodule "obsidian-skills"]
+	path = external/obsidian-skills
+	url = https://github.com/obsidianmd/obsidian-skills.git
+	branch = main
+[submodule "mermaid-visualizer"]
+	path = external/mermaid-visualizer
+	url = https://github.com/axtonliu/axton-obsidian-visual-skills.git
+	branch = main
+[submodule "tutor"]
+	path = external/tutor
+	url = https://github.com/bevibing/tutor-skills.git
+	branch = main
+[submodule "mattpocock-skills-archive"]
+	path = external/mattpocock-skills-archive
+	url = https://github.com/mattpocock/skills.git
+	branch = main
+[submodule "skills-manager-examples"]
+	path = external/skills-manager-examples
+	url = https://github.com/iankingh/skills-manager.git
+	branch = main

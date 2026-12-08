@@ -195,6 +195,27 @@ class SyncTests(unittest.TestCase):
         self.assertIn('沒有變更', sync.update(self.root))
         self.assertEqual(git_text(self.root, 'rev-parse', 'HEAD'), self.base)
 
+    def test_fixed_pin_survives_removal_from_upstream(self):
+        source = self.manifest['sources'][1]
+        source['fixed_commit'] = self.pins['beta']
+        self.save_manifest()
+        commit(self.root, 'Configure historical pin')
+        upstream = self.upstreams['beta']
+        (upstream / 'plugin/skills/demo/SKILL.md').unlink()
+        commit(upstream, 'Remove archived skill')
+        self.pins['alpha'] = self.advance('alpha', 'SKILL.md', 'New alpha skill')
+
+        sync.update(self.root)
+
+        self.assertEqual(sync.check(self.root), self.pins)
+
+    def test_check_rejects_fixed_pin_mismatch(self):
+        self.manifest['sources'][1]['fixed_commit'] = self.pins['alpha']
+        self.save_manifest()
+
+        with self.assertRaisesRegex(ValueError, 'does not match fixed_commit'):
+            sync.check(self.root)
+
     def test_fresh_clone_can_update_without_initialized_submodules(self):
         clone = self.directory / 'clone'
         git(self.directory, 'clone', '--depth', '1', self.root.as_uri(), str(clone))

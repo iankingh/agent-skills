@@ -43,6 +43,10 @@ class Git:
         return self.run(*args).decode().strip()
 
     def latest(self, source):
+        fixed = source.get('fixed_commit')
+        if fixed is not None:
+            self.run('fetch', '--no-tags', '--no-recurse-submodules', '--', source['url'], fixed)
+            return fixed
         self.run('fetch', '--no-tags', '--no-recurse-submodules', '--', source['url'],
                  f'refs/heads/{source["ref"]}')
         args = ['log', '-1', '--format=%H', 'FETCH_HEAD']
@@ -113,6 +117,10 @@ def load_sources(git):
         required = source.get('required_files')
         if not isinstance(required, list) or not required:
             raise ValueError(f'{name}: required_files must be a nonempty list')
+        if 'fixed_commit' in source:
+            fixed = source['fixed_commit']
+            if not isinstance(fixed, str) or not SHA.fullmatch(fixed):
+                raise ValueError(f'{name}: fixed_commit must be a full commit SHA')
         sources[name] = dict(source, path=relative_path(source['path'], allow_root=True),
                              required_files=[relative_path(file) for file in required],
                              module_path=path, url=module['url'], repository=url.group(1), ref=branch)
@@ -232,6 +240,9 @@ def check(root, checkout=False):
     git = Git(root)
     sources = load_sources(git)
     pins = read_pins(git, sources)
+    for name, commit in pins.items():
+        if sources[name].get('fixed_commit', commit) != commit:
+            raise ValueError(f'{name}: submodule pin does not match fixed_commit')
     text = (root / 'README.md').read_text(encoding='utf-8')
     if render_readme(text, sources, pins) != text:
         raise ValueError('Generated README table is stale; run render')
