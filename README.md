@@ -75,6 +75,8 @@ tests/                       # 外部同步工具測試
 | Skill | 用途 | 來源 |
 | --- | --- | --- |
 | [ig-post-to-notes](skills/ig-post-to-notes/SKILL.md) | 整理 Instagram 單篇貼文與完整輪播，保留來源與提示詞；依要求存入 Obsidian | 自製，共用版本 |
+| [organize-event-albums](skills/organize-event-albums/SKILL.md) | 依日期與場次整理本機相簿，按拍攝日期與已確認人物命名照片及影片，保留 Live Photo 配對與可還原的改名對照表 | 自製，共用版本 |
+| [macos-photos-organizer](skills/macos-photos-organizer/SKILL.md) | 整理 macOS「照片」App 圖庫，在最外層建立每日獨立相簿並依「YYYYMMDD-活動名稱或地點 - 人物名稱」命名，結合現場照片辨識、網路比對與重複／空相簿清理 | 自製，共用版本 |
 | [image-reader](skills/image-reader/SKILL.md) | 轉寫圖片文字與程式碼、解讀圖表或流程，依需要整理成筆記 | 自製，由 Vault 版移植 |
 | [yt-video-to-notes](skills/yt-video-to-notes/SKILL.md) | 將 YouTube 影片或播放清單轉成資料夾中的繁中 Markdown，單支一篇、清單建立總覽與章節；提供音訊長度核對、逐字稿分段、時間戳、繁中檢查與續作工具 | 自製，共用版本 |
 | [obsidian-video-cornell-timeline](skills/obsidian-video-cornell-timeline/SKILL.md) | 把既有影片重點轉成 Obsidian 康乃爾筆記，對照提示欄、筆記欄與已核對的 YouTube 時間軸 | 自製，由 Vault 版移植 |

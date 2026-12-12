@@ -1,0 +1,4 @@
+interface:
+  display_name: "整理相簿與圖片檔名"
+  short_description: "按日期與活動整理相簿，依拍攝日期與已確認人物批次命名圖片"
+  default_prompt: "請用 $organize-event-albums 整理這個資料夾的相簿與圖片檔名，並提供可還原的對照表。"
