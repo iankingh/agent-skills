@@ -2,7 +2,7 @@
 """Move same-folder duplicate photos (dHash==0) and duplicate videos (same size + stream mid-hash) to a review folder.
 
 Usage:
-  python3 dedupe_media.py --base ~/Pictures/Pictures --dhashes /tmp/photo_dhashes.json --dest-name 重複待刪除 --manifest /tmp/dup_manifest.json
+  python3 dedupe_media.py --base ~/Pictures/Pictures --dhashes /tmp/photo_dhashes.json --dest-name 重複待刪除 --manifest /tmp/dup_manifest.json [--dry-run]
 """
 
 import argparse
@@ -44,6 +44,7 @@ def main() -> None:
     parser.add_argument("--dhashes", required=True, help="JSON output from dhash_photos.swift")
     parser.add_argument("--dest-name", default="重複待刪除")
     parser.add_argument("--manifest", required=True, help="Output restore manifest JSON path")
+    parser.add_argument("--dry-run", action="store_true", help="Only report duplicates; do not move files")
     args = parser.parse_args()
 
     base = os.path.expanduser(args.base)
@@ -53,8 +54,9 @@ def main() -> None:
     with open(args.dhashes, encoding="utf-8") as f:
         photos = json.load(f)
 
+    planned = set()
+
     def safe_move(folder: str, fname: str):
-        os.makedirs(dest_dir, exist_ok=True)
         src = os.path.join(base, folder, fname)
         if not os.path.exists(src):
             return None
@@ -64,11 +66,14 @@ def main() -> None:
         stem, ext = os.path.splitext(target_name)
         dst = os.path.join(dest_dir, target_name)
         suf = 2
-        while os.path.exists(dst):
+        while os.path.exists(dst) or dst in planned:
             target_name = f"{stem}_{suf}{ext}"
             dst = os.path.join(dest_dir, target_name)
             suf += 1
-        shutil.move(src, dst)
+        planned.add(dst)
+        if not args.dry_run:
+            os.makedirs(dest_dir, exist_ok=True)
+            shutil.move(src, dst)
         return {"src": src, "dst": dst, "folder": folder, "moved_name": fname, "new_name": target_name}
 
     manifest = []
@@ -129,8 +134,9 @@ def main() -> None:
     with open(args.manifest, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-    print(f"Photos scanned: {len(photos)}, duplicates moved: {p_moved}")
-    print(f"Videos scanned: {v_total}, duplicates moved: {v_moved} ({v_bytes / (1024**3):.2f} GB)")
+    verb = "duplicates found (dry run)" if args.dry_run else "duplicates moved"
+    print(f"Photos scanned: {len(photos)}, {verb}: {p_moved}")
+    print(f"Videos scanned: {v_total}, {verb}: {v_moved} ({v_bytes / (1024**3):.2f} GB)")
     print(f"Manifest written: {args.manifest}")
 
 

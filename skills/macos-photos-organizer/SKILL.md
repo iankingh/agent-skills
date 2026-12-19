@@ -3,7 +3,7 @@ name: macos-photos-organizer
 description: >-
   整理 macOS「照片」App 圖庫（~/Pictures/Photos Library.photoslibrary）：在最外層「相簿」建立每日獨立相簿，
   依「YYYYMMDD-活動名稱或地點 - 人物名稱」格式命名，結合 Moments 地點、現場照片背板辨識與網路交叉比對補齊活動與人物，
-  並安全清理最外層重複日期舊相簿與 0 張空相簿。當使用者要求整理 Apple Photos 圖庫、批次建相簿、補齊活動名稱或清理重複日期相簿時使用。
+  並安全清理最外層重複日期舊相簿與 0 張空相簿。當使用者要求整理 Apple Photos 圖庫、批次建相簿、補齊活動名稱或清理重複日期相簿時使用。圖庫內的模糊照片改用 macos-photos-blur-detector；本機資料夾改用 event-folder-media-organizer 或 organize-event-albums。
 ---
 
 # macOS Photos 圖庫自動化整理 Skill

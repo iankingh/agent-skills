@@ -1,0 +1,4 @@
+interface:
+  display_name: "照片圖庫每日相簿整理"
+  short_description: "在「照片」App 建立每日相簿，補齊活動與人物名稱，清理重複日期與空相簿"
+  default_prompt: "請用 $macos-photos-organizer 掃描「照片」圖庫，先提出每日相簿命名計畫，確認後建立相簿並清理重複與空相簿。"

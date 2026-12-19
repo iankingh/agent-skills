@@ -1,6 +1,6 @@
 ---
 name: organize-event-albums
-description: 整理本機相簿資料夾與圖片檔名，可單獨處理其中一項或同時整理兩者。適用於按拍攝日與活動命名相簿，以及按拍攝日期與已確認人物批次命名照片、影片和 Live Photo。
+description: 整理本機相簿資料夾與圖片檔名，可單獨處理其中一項或同時整理兩者。適用於按拍攝日與活動命名相簿，以及按拍攝日期與已確認人物批次命名照片、影片和 Live Photo。只需去重、模糊篩選或 YYYYMMDD_0001 流水號時改用 event-folder-media-organizer；macOS「照片」App 圖庫改用 macos-photos-organizer。
 ---
 
 # 整理相簿與圖片檔名

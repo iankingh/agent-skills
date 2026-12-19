@@ -1,0 +1,4 @@
+interface:
+  display_name: "技術圖片分類命名"
+  short_description: "以 [分類] 前綴與繁中摘要扁平化命名技術截圖、人物照與影片，標記重複檔"
+  default_prompt: "請用 $tech-image-organizer 整理這個圖片資料夾：依內容加上 [分類] 前綴與繁中摘要，標記重複檔，不建立子資料夾也不刪除原檔。"

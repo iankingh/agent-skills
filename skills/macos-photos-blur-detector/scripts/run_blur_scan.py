@@ -26,10 +26,12 @@ def iter_months(start_ym, end_ym):
 
 def main():
     parser = argparse.ArgumentParser(description="Month-by-month Vision blur scan for macOS Photos")
-    parser.add_argument("--tier", type=int, choices=[1, 2, 3, 4], default=1, help="Blur threshold tier (1-4)")
+    parser.add_argument("--tier", type=int, choices=[1, 2, 3, 4], default=1, help="Blur threshold tier (1-4), v1 engine only")
+    parser.add_argument("--engine", choices=["v1", "v2"], default="v1",
+                        help="v1 = analyze_blur.swift tiers; v2 = analyze_blur_v2.swift B1-B5 rules")
     parser.add_argument("--start", required=True, help="Start month YYYY-MM")
     parser.add_argument("--end", required=True, help="End month YYYY-MM")
-    parser.add_argument("--bin", required=True, help="Path to compiled analyze_blur binary")
+    parser.add_argument("--bin", required=True, help="Path to compiled analyze_blur (or analyze_blur_v2) binary")
     parser.add_argument("--out", required=True, help="Output JSON path")
     args = parser.parse_args()
 
@@ -58,10 +60,10 @@ def main():
             if exp_info.get("matched", 0) == 0:
                 continue
 
-            subprocess.run(
-                [args.bin, tmp_dir, meta_path, res_path, str(args.tier)],
-                capture_output=True, text=True, check=True
-            )
+            cmd = [args.bin, tmp_dir, meta_path, res_path]
+            if args.engine == "v1":
+                cmd.append(str(args.tier))
+            subprocess.run(cmd, capture_output=True, text=True, check=True)
             with open(res_path, "r", encoding="utf-8") as f:
                 res = json.load(f)
 
@@ -74,7 +76,8 @@ def main():
 
             with open(args.out, "w", encoding="utf-8") as f:
                 json.dump({
-                    "tier": args.tier,
+                    "engine": args.engine,
+                    "tier": args.tier if args.engine == "v1" else None,
                     "totalAnalyzed": total_analyzed,
                     "totalHits": len(all_hits),
                     "perMonth": per_month,
@@ -85,7 +88,8 @@ def main():
         finally:
             shutil.rmtree(work_dir, ignore_errors=True)
 
-    print(f"DONE! tier={args.tier} analyzed={total_analyzed} hits={len(all_hits)} elapsed={round(time.time()-t_start, 1)}s", flush=True)
+    label = f"tier={args.tier}" if args.engine == "v1" else "engine=v2"
+    print(f"DONE! {label} analyzed={total_analyzed} hits={len(all_hits)} elapsed={round(time.time()-t_start, 1)}s", flush=True)
 
 
 if __name__ == "__main__":

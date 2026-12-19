@@ -1,0 +1,4 @@
+interface:
+  display_name: "活動資料夾照片影片整理"
+  short_description: "本機活動資料夾去重、模糊篩選，依拍攝時間統一編號照片與 movie_ 影片，可預覽與還原"
+  default_prompt: "請用 $event-folder-media-organizer 整理我的活動照片資料夾：先預覽去重、模糊篩選與依拍攝時間編號的結果，確認後再執行並保留還原對照表。"

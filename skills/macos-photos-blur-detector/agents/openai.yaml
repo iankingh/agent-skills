@@ -1,0 +1,4 @@
+interface:
+  display_name: "照片圖庫模糊照偵測"
+  short_description: "以 Apple Vision 逐月找出「照片」App 的手震與失焦照，加上標籤並建立待確認相簿"
+  default_prompt: "請用 $macos-photos-blur-detector 從最近三個月開始掃描「照片」圖庫的模糊照片，以 Tier 1 標籤與待確認相簿彙整，不刪除任何照片。"

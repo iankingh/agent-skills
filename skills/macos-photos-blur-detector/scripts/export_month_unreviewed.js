@@ -22,7 +22,8 @@ function run(argv) {
     const fnames = Photos.mediaItems.filename();
     const kwsList = Photos.mediaItems.keywords();
 
-    const reviewedTags = new Set(["疑似模糊", "微糊", "輕微失焦", "輕微偏軟"]);
+    // Tier 1-4 tags plus the V2 tag; photos already tagged were reviewed and kept by the user.
+    const reviewedTags = new Set(["疑似模糊", "微糊", "輕微失焦", "輕微偏軟", "進階模糊"]);
     const picks = [];
     const meta = [];
 
