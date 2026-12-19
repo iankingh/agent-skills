@@ -1,0 +1,4 @@
+interface:
+  display_name: "食記管理"
+  short_description: "整理店家收藏、逐次用餐心得與回訪紀錄，依分店及日期歸檔照片"
+  default_prompt: "請用 $food-journal 把這次用餐的照片與心得記入食記，依分店及日期整理。"

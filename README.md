@@ -35,15 +35,34 @@ A collection of AI agent skills I use, build, and discover.
 | Skill | 用途 | 來源 |
 | --- | --- | --- |
 | [ig-post-to-notes](skills/ig-post-to-notes/SKILL.md) | 整理 Instagram 單篇貼文與完整輪播，保留來源與提示詞；依要求存入 Obsidian | 自製，共用版本 |
-| [organize-event-albums](skills/organize-event-albums/SKILL.md) | 依日期與場次整理本機相簿，按拍攝日期與已確認人物命名照片及影片，保留 Live Photo 配對與可還原的改名對照表 | 自製，共用版本 |
-| [event-folder-media-organizer](skills/event-folder-media-organizer/SKILL.md) | 整理以「YYYYMMDD 活動名稱」分資料夾的本機照片與影片庫：支援 Apple Vision 四級模糊篩選、照片 dHash 與影片串流中段雜湊去重，以及依拍攝時間分開連續編號（照片 `YYYYMMDD_0001`、影片 `movie_YYYYMMDD_0001`）與一鍵還原 | 自製，共用版本 |
-| [macos-photos-organizer](skills/macos-photos-organizer/SKILL.md) | 整理 macOS「照片」App 圖庫，在最外層建立每日獨立相簿並依「YYYYMMDD-活動名稱或地點 - 人物名稱」命名，結合現場照片辨識、網路比對與重複／空相簿清理 | 自製，共用版本 |
-| [macos-photos-blur-detector](skills/macos-photos-blur-detector/SKILL.md) | 偵測 macOS「照片」App 圖庫中的手震、動態模糊、對焦到護網或主體失焦照片，結合 Apple Vision 人臉與眼部銳利度四級門檻分析，逐月掃描並以關鍵字與待確認相簿彙整 | 自製，共用版本 |
-| [tech-image-organizer](skills/tech-image-organizer/SKILL.md) | 採「扁平化資料夾 + `[分類]` 前綴 + 繁體中文內容摘要」整理技術截圖、人物照與 `[movie]` 影片；支援 16 大分類、人物視覺辨識與網路驗證、SHA-256 去重、縮圖總覽表與 Swarm 平行整理驗證 | 自製，共用版本 |
 | [image-reader](skills/image-reader/SKILL.md) | 轉寫圖片文字與程式碼、解讀圖表或流程，依需要整理成筆記 | 自製，由 Vault 版移植 |
 | [yt-video-to-notes](skills/yt-video-to-notes/SKILL.md) | 將 YouTube 影片或播放清單轉成資料夾中的繁中 Markdown，單支一篇、清單建立總覽與章節；提供音訊長度核對、逐字稿分段、時間戳、繁中檢查與續作工具 | 自製，共用版本 |
 | [obsidian-video-cornell-timeline](skills/obsidian-video-cornell-timeline/SKILL.md) | 把既有影片重點轉成 Obsidian 康乃爾筆記，對照提示欄、筆記欄與已核對的 YouTube 時間軸 | 自製，由 Vault 版移植 |
 | [tutor-setup](skills/tutor-setup/SKILL.md) | 將文件或程式碼轉成可追溯的學習筆記與練習，核對 PDF 圖表、章節索引與原文證據 | 自製，共用版本 |
+
+### 照片與圖片整理
+
+| Skill | 用途 | 來源 |
+| --- | --- | --- |
+| [event-folder-media-organizer](skills/event-folder-media-organizer/SKILL.md) | 整理以「YYYYMMDD 活動名稱」分資料夾的本機照片與影片庫：照片 dHash 與影片串流中段雜湊去重、Apple Vision 四級＋V2 模糊篩選，以及依拍攝時間分開連續編號（照片 `YYYYMMDD_0001`、影片 `movie_YYYYMMDD_0001`）；每步可預覽並依對照表還原 | 自製，共用版本 |
+| [organize-event-albums](skills/organize-event-albums/SKILL.md) | 依日期與場次整理本機相簿，按拍攝日期與已確認人物命名照片及影片，保留 Live Photo 配對與可還原的改名對照表 | 自製，共用版本 |
+| [macos-photos-organizer](skills/macos-photos-organizer/SKILL.md) | 整理 macOS「照片」App 圖庫，在最外層建立每日獨立相簿並依「YYYYMMDD-活動名稱或地點 - 人物名稱」命名，結合現場照片辨識、網路比對與重複／空相簿清理 | 自製，共用版本 |
+| [macos-photos-blur-detector](skills/macos-photos-blur-detector/SKILL.md) | 偵測 macOS「照片」App 圖庫中的手震、動態模糊、對焦到護網或主體失焦照片，結合 Apple Vision 四級門檻與 V2 補篩逐月掃描，以關鍵字與待確認相簿彙整 | 自製，共用版本 |
+| [tech-image-organizer](skills/tech-image-organizer/SKILL.md) | 採「扁平化資料夾 + `[分類]` 前綴 + 繁體中文內容摘要」整理技術截圖、人物照與 `[movie]` 影片；支援 16 大分類、人物視覺辨識與網路驗證、SHA-256 去重、縮圖總覽表與 Swarm 平行整理驗證 | 自製，共用版本 |
+
+依整理對象與需求選用：
+
+| 需求 | 本機活動資料夾 | macOS「照片」App | 技術截圖資料夾 |
+| --- | --- | --- | --- |
+| 模糊照篩選 | event-folder-media-organizer（移至待確認資料夾） | macos-photos-blur-detector（標籤＋待確認相簿） | — |
+| 重複檔處理 | event-folder-media-organizer（dHash／影片雜湊，移至 `重複待刪除`） | macos-photos-organizer（重複日期相簿） | tech-image-organizer（SHA-256，標記 `_重複`） |
+| 檔名排序與命名 | 流水號用 event-folder-media-organizer；依人物命名用 organize-event-albums | 相簿命名用 macos-photos-organizer | tech-image-organizer（`[分類]` 前綴） |
+
+### 生活紀錄
+
+| Skill | 用途 | 來源 |
+| --- | --- | --- |
+| [food-journal](skills/food-journal/SKILL.md) | 以 Google Sheets 與 Drive 管理食記及逐次用餐紀錄，比對分店去重、記錄回訪意願與心得，依分店及日期歸檔照片 | 自製，共用版本 |
 
 ### 開發與技能研究
 
@@ -75,7 +94,7 @@ else
 fi
 ```
 
-安裝其他技能時，將 `skill_name` 改為「技能索引」中的資料夾名稱。Obsidian、IG 與 YT 共用版不預設個人筆記庫路徑；使用時指定目的地，分類、附件與備份政策沿用目標 Vault 的 `AGENTS.md` 或既有要求。Obsidian 相關技能可獨立使用，也可一併安裝；不需要同時安裝私人 Vault 的其他技能。
+安裝其他技能時，將 `skill_name` 改為「技能索引」中的資料夾名稱。Obsidian、IG 與 YT 共用版不預設個人筆記庫路徑，食記共用版也不預設個人 Google Drive 檔案；使用時指定目的地，分類、附件與備份政策沿用目標 Vault 的 `AGENTS.md` 或既有要求。Obsidian 相關技能可獨立使用，也可一併安裝；不需要同時安裝私人 Vault 的其他技能。
 
 ### 呼叫範例
 
