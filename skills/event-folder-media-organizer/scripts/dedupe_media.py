@@ -78,61 +78,70 @@ def main() -> None:
 
     manifest = []
 
-    # 1. Photo duplicates (exact dHash == 0 within same folder)
-    p_groups = defaultdict(list)
-    for p in photos:
-        p_groups[(p["folder"], p["hash"])].append(p)
+    def write_manifest() -> None:
+        with open(args.manifest, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, ensure_ascii=False, indent=2)
 
     p_moved = 0
-    for (folder, _), grp in sorted(p_groups.items()):
-        if len(grp) <= 1:
-            continue
-        grp_sorted = sorted(grp, key=lambda x: (-(x["w"] * x["h"]), -x["size"], -name_rank(x["name"]), x["name"]))
-        keeper = grp_sorted[0]
-        for dup in grp_sorted[1:]:
-            rec = safe_move(folder, dup["name"])
-            if rec:
-                rec.update({"type": "photo", "keeper": keeper["name"], "size": dup["size"]})
-                manifest.append(rec)
-                p_moved += 1
-
-    # 2. Video duplicates (same size + verified stream mid-hash within same folder)
-    v_by_f_sz = defaultdict(list)
     v_total = 0
-    for d in sorted(os.listdir(base)):
-        dp = os.path.join(base, d)
-        if d in skip or not os.path.isdir(dp):
-            continue
-        for fn in sorted(os.listdir(dp)):
-            if os.path.splitext(fn)[1].lower() in VID_EXTS:
-                fp = os.path.join(dp, fn)
-                sz = os.path.getsize(fp)
-                v_by_f_sz[(d, sz)].append((fn, fp, sz))
-                v_total += 1
-
     v_moved = 0
     v_bytes = 0
-    for (folder, sz), grp in sorted(v_by_f_sz.items()):
-        if len(grp) <= 1:
-            continue
-        sub = defaultdict(list)
-        for fn, fp, _ in grp:
-            sub[mid_hash(fp, sz)].append(fn)
-        for _, fns in sub.items():
-            if len(fns) <= 1:
-                continue
-            fns.sort(key=lambda fn: (-name_rank(fn), fn))
-            keeper = fns[0]
-            for dup_fn in fns[1:]:
-                rec = safe_move(folder, dup_fn)
-                if rec:
-                    rec.update({"type": "video", "keeper": keeper, "size": sz})
-                    manifest.append(rec)
-                    v_moved += 1
-                    v_bytes += sz
+    try:
+        # 1. Photo duplicates (exact dHash == 0 within same folder)
+        p_groups = defaultdict(list)
+        for p in photos:
+            p_groups[(p["folder"], p["hash"])].append(p)
 
-    with open(args.manifest, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        for (folder, _), grp in sorted(p_groups.items()):
+            if len(grp) <= 1:
+                continue
+            grp_sorted = sorted(grp, key=lambda x: (-(x["w"] * x["h"]), -x["size"], -name_rank(x["name"]), x["name"]))
+            keeper = grp_sorted[0]
+            for dup in grp_sorted[1:]:
+                rec = safe_move(folder, dup["name"])
+                if rec:
+                    rec.update({"type": "photo", "keeper": keeper["name"], "size": dup["size"]})
+                    manifest.append(rec)
+                    p_moved += 1
+                    # Keep the manifest current so an interrupted run can still be restored.
+                    if not args.dry_run and len(manifest) % 50 == 0:
+                        write_manifest()
+
+        # 2. Video duplicates (same size + verified stream mid-hash within same folder)
+        v_by_f_sz = defaultdict(list)
+        for d in sorted(os.listdir(base)):
+            dp = os.path.join(base, d)
+            if d in skip or not os.path.isdir(dp):
+                continue
+            for fn in sorted(os.listdir(dp)):
+                if os.path.splitext(fn)[1].lower() in VID_EXTS:
+                    fp = os.path.join(dp, fn)
+                    sz = os.path.getsize(fp)
+                    v_by_f_sz[(d, sz)].append((fn, fp, sz))
+                    v_total += 1
+
+        for (folder, sz), grp in sorted(v_by_f_sz.items()):
+            if len(grp) <= 1:
+                continue
+            sub = defaultdict(list)
+            for fn, fp, _ in grp:
+                sub[mid_hash(fp, sz)].append(fn)
+            for _, fns in sub.items():
+                if len(fns) <= 1:
+                    continue
+                fns.sort(key=lambda fn: (-name_rank(fn), fn))
+                keeper = fns[0]
+                for dup_fn in fns[1:]:
+                    rec = safe_move(folder, dup_fn)
+                    if rec:
+                        rec.update({"type": "video", "keeper": keeper, "size": sz})
+                        manifest.append(rec)
+                        v_moved += 1
+                        v_bytes += sz
+                        if not args.dry_run and len(manifest) % 50 == 0:
+                            write_manifest()
+    finally:
+        write_manifest()
 
     verb = "duplicates found (dry run)" if args.dry_run else "duplicates moved"
     print(f"Photos scanned: {len(photos)}, {verb}: {p_moved}")

@@ -48,8 +48,10 @@ osascript -l JavaScript scripts/export_samples.js /tmp/photos_samples "20260423-
 若匯出檔包含 `.HEIC`，**務必在沙盒外**以 `sips` 轉為 JPEG（沙盒內無法呼叫硬體 HEIC 解碼器，會產出全黑圖）：
 ```bash
 python3 -c 'import glob, subprocess, os
-for p in sorted(glob.glob("/tmp/photos_samples/*/*.HEIC")):
-    subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "480", p, "--out", p[:-5] + ".jpg"], check=True, stdout=subprocess.DEVNULL)
+for p in sorted(glob.glob("/tmp/photos_samples/*/*")):
+    if not p.lower().endswith(".heic"):
+        continue
+    subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "480", p, "--out", os.path.splitext(p)[0] + ".jpg"], check=True, stdout=subprocess.DEVNULL)
     os.remove(p)'
 ```
 接著用 [make_contact_sheet.swift](./scripts/make_contact_sheet.swift) 合成帶日期標籤的總覽圖，讀取總覽圖辨識背板文字、球衣、門票截圖，再上網交叉查證確切活動與人物後更新 `album_plan.json`。**辨識完成後立即刪除所有暫存抽樣圖檔。**

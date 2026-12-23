@@ -11,7 +11,7 @@
 
 - [貢獻者歸屬修正計畫](contributors-cleanup-plan.md)記錄外部提交混入的原因、歷史重建步驟與驗收方式。
 
-- 2026-10-31 的校驗涵蓋當時 `pstack` 和 `ub-mode` 的上游 Git 物件、檔案權限與同步測試結果。校驗範圍以紀錄內的 commit 為準。[外部專案校驗紀錄](verification/external-sync-2026-10-31.json)
+- 2026-10-31 的校驗涵蓋當時 `pstack` 和 `ub-mode` 的上游 Git 物件、檔案權限與同步測試結果。校驗範圍以紀錄內的 commit 為準。[外部專案校驗紀錄](verification/external-sync-2026-10-31.md)
 
 ## 目錄結構
 

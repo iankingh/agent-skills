@@ -10,6 +10,7 @@ import glob
 import json
 import os
 import re
+import sys
 from collections import Counter
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic"}
@@ -45,8 +46,10 @@ def main() -> None:
     parser.add_argument("--scratch", default=None, help="Optional scratch directory containing log_shard_*.json")
     parser.add_argument("--include-videos", action="store_true", help="Also audit video files against [movie]_[分類]_ rules")
     args = parser.parse_args()
+    target = os.path.expanduser(args.target)
+    scratch = os.path.expanduser(args.scratch) if args.scratch else None
 
-    entries = sorted(os.listdir(args.target))
+    entries = sorted(os.listdir(target))
     images = []
     videos = []
     non_images = []
@@ -55,7 +58,7 @@ def main() -> None:
     for name in entries:
         if name == ".DS_Store":
             continue
-        full = os.path.join(args.target, name)
+        full = os.path.join(target, name)
         if os.path.isdir(full):
             subdirs.append(name)
             continue
@@ -111,17 +114,17 @@ def main() -> None:
                 needs_review.append(name)
 
     log_check = None
-    if args.scratch and os.path.isdir(args.scratch):
-        log_files = sorted(glob.glob(os.path.join(args.scratch, "log_shard_*.json")))
+    if scratch and os.path.isdir(scratch):
+        log_files = sorted(glob.glob(os.path.join(scratch, "log_shard_*.json")))
         total_logged = 0
         missing_new = []
-        leftover_tmp = sorted(glob.glob(os.path.join(args.scratch, "tmp_*")))
+        leftover_tmp = sorted(glob.glob(os.path.join(scratch, "tmp_*")))
         for lf in log_files:
             with open(lf, encoding="utf-8") as f:
                 items = json.load(f)
             total_logged += len(items)
             for item in items:
-                if not os.path.exists(os.path.join(args.target, item["new"])):
+                if not os.path.exists(os.path.join(target, item["new"])):
                     missing_new.append({"log": os.path.basename(lf), "item": item})
         log_check = {
             "log_files": len(log_files),
@@ -131,7 +134,7 @@ def main() -> None:
         }
 
     report = {
-        "target": args.target,
+        "target": target,
         "total_images": len(images),
         "total_videos": len(videos),
         "non_image_files": len(non_images),
@@ -152,6 +155,8 @@ def main() -> None:
         and (log_check is None or (not log_check["missing_new_files"] and not log_check["leftover_tmp_dirs"])),
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if not report["passed"]:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

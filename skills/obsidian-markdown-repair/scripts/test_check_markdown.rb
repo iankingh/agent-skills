@@ -7,6 +7,7 @@ require 'rbconfig'
 
 class MarkdownCheckerTest < Minitest::Test
   CHECKER = File.join(__dir__, 'check_markdown.rb')
+  FIXER = File.join(__dir__, 'fix_dataview_inline_code.rb')
 
   def check(text)
     Dir.mktmpdir('markdown-check-') do |dir|
@@ -14,6 +15,18 @@ class MarkdownCheckerTest < Minitest::Test
       File.write(path, text)
       out, err, status = Open3.capture3(RbConfig.ruby, CHECKER, path)
       [status.success?, out + err]
+    end
+  end
+
+  def fix(text, write: true)
+    Dir.mktmpdir('markdown-fix-') do |dir|
+      path = File.join(dir, 'note.md')
+      File.write(path, text)
+      args = [RbConfig.ruby, FIXER]
+      args << '--write' if write
+      args << path
+      out, err, status = Open3.capture3(*args)
+      [status.success?, out + err, File.read(path)]
     end
   end
 
@@ -44,6 +57,31 @@ class MarkdownCheckerTest < Minitest::Test
       ok, output = check(text)
       refute ok, text.inspect
       assert_includes output, message
+    end
+  end
+
+  def test_fix_dataview_ignores_html_code_inside_backticks
+    input = "Example `<code>=foo</code>` and real <code>=bar</code> and `` `<code>=baz</code>` ``\n"
+    ok, _output, result = fix(input, write: true)
+    assert ok
+    assert_equal "Example `<code>=foo</code>` and real <kbd>=bar</kbd> and `` `<code>=baz</code>` ``\n", result
+
+    only_backtick = "Keep `<code>=foo</code>` untouched\n"
+    ok_dry, _out_dry, unchanged = fix(only_backtick, write: false)
+    assert ok_dry
+    assert_equal only_backtick, unchanged
+  end
+
+  def test_fix_dataview_exits_nonzero_on_missing_file
+    Dir.mktmpdir('markdown-missing-') do |dir|
+      missing = File.join(dir, 'does-not-exist.md')
+      _out, err, status = Open3.capture3(RbConfig.ruby, FIXER, missing)
+      refute status.success?
+      assert_includes err, 'file not found'
+
+      _out_w, err_w, status_w = Open3.capture3(RbConfig.ruby, FIXER, '--write', missing)
+      refute status_w.success?
+      assert_includes err_w, 'file not found'
     end
   end
 end
