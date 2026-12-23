@@ -4,13 +4,19 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
 
 def parse_ym(s):
-    y, m = s.split("-")
-    return int(y), int(m)
+    parts = s.split("-")
+    if len(parts) != 2:
+        raise ValueError(f"Invalid YYYY-MM value: {s!r}")
+    y, m = int(parts[0]), int(parts[1])
+    if not (1 <= m <= 12):
+        raise ValueError(f"Month out of range (1-12) in {s!r}")
+    return y, m
 
 
 def iter_months(start_ym, end_ym):
@@ -40,8 +46,21 @@ def main():
 
     all_hits = []
     per_month = []
+    failed_months = []
     total_analyzed = 0
     t_start = time.time()
+
+    def write_output():
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump({
+                "engine": args.engine,
+                "tier": args.tier if args.engine == "v1" else None,
+                "totalAnalyzed": total_analyzed,
+                "totalHits": len(all_hits),
+                "perMonth": per_month,
+                "failedMonths": failed_months,
+                "hits": all_hits
+            }, f, ensure_ascii=False)
 
     for yr, mo in iter_months(parse_ym(args.start), parse_ym(args.end)):
         ym = f"{yr}-{mo:02d}"
@@ -73,23 +92,24 @@ def main():
             elapsed = round(time.time() - t0, 1)
             per_month.append({"month": ym, "analyzed": res["analyzed"], "hits": len(hits), "sec": elapsed})
             print(f"{ym}: analyzed={res['analyzed']} hits={len(hits)} ({elapsed}s)", flush=True)
-
-            with open(args.out, "w", encoding="utf-8") as f:
-                json.dump({
-                    "engine": args.engine,
-                    "tier": args.tier if args.engine == "v1" else None,
-                    "totalAnalyzed": total_analyzed,
-                    "totalHits": len(all_hits),
-                    "perMonth": per_month,
-                    "hits": all_hits
-                }, f, ensure_ascii=False)
+            write_output()
+        except subprocess.CalledProcessError as e:
+            stderr = (e.stderr or "").strip()
+            msg = f"{e} | stderr: {stderr}" if stderr else str(e)
+            print(f"{ym}: ERROR {msg}", flush=True)
+            failed_months.append({"month": ym, "error": msg})
+            write_output()
         except Exception as e:
             print(f"{ym}: ERROR {e}", flush=True)
+            failed_months.append({"month": ym, "error": str(e)})
+            write_output()
         finally:
             shutil.rmtree(work_dir, ignore_errors=True)
 
     label = f"tier={args.tier}" if args.engine == "v1" else "engine=v2"
-    print(f"DONE! {label} analyzed={total_analyzed} hits={len(all_hits)} elapsed={round(time.time()-t_start, 1)}s", flush=True)
+    print(f"DONE! {label} analyzed={total_analyzed} hits={len(all_hits)} failed={len(failed_months)} elapsed={round(time.time()-t_start, 1)}s", flush=True)
+    if failed_months:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

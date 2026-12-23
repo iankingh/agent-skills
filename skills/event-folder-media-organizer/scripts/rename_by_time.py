@@ -75,8 +75,8 @@ def apply_folder(fdir: str, ops: list) -> None:
 
 
 def verify(base: str) -> None:
-    p_pat = re.compile(r"^(\d{8})_(\d{4})\.[a-z0-9]+$", re.I)
-    v_pat = re.compile(r"^movie_(\d{8})_(\d{4})\.[a-z0-9]+$", re.I)
+    p_pat = re.compile(r"^(\d{8})_(\d{4,})\.[a-z0-9]+$", re.I)
+    v_pat = re.compile(r"^movie_(\d{8})_(\d{4,})\.[a-z0-9]+$", re.I)
     p_total = v_total = bad = gaps = tmps_left = 0
     for d in sorted(os.listdir(base)):
         dp = os.path.join(base, d)

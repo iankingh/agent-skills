@@ -65,11 +65,14 @@ def main() -> None:
     parser.add_argument("--cols", type=int, default=4)
     parser.add_argument("--rows", type=int, default=4)
     args = parser.parse_args()
+    target = os.path.expanduser(args.target)
+    shard = os.path.expanduser(args.shard)
+    out_dir = os.path.expanduser(args.out)
 
-    with open(args.shard, encoding="utf-8") as f:
+    with open(shard, encoding="utf-8") as f:
         files = json.load(f)
 
-    sheets = make_sheets(args.target, files, args.out, cols=args.cols, rows=args.rows)
+    sheets = make_sheets(target, files, out_dir, cols=args.cols, rows=args.rows)
     print(json.dumps({"total_images": len(files), "sheets_created": len(sheets), "sheets": sheets}, ensure_ascii=False, indent=2))
 
 

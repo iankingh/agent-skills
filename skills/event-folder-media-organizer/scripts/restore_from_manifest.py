@@ -32,6 +32,10 @@ def load_pairs(manifest: str, base: Optional[str]) -> list:
         return [(r["dst"], r["src"]) for r in json.load(f)]
 
 
+def norm_path(path: str) -> str:
+    return os.path.normcase(os.path.abspath(path))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Restore moved or renamed photos/videos from a manifest.")
     parser.add_argument("--manifest", required=True, help="move_manifest*.json or rename_manifest*.csv")
@@ -39,8 +43,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Only report what would be restored")
     args = parser.parse_args()
 
-    pairs = load_pairs(args.manifest, args.base)
-    currents = {cur for cur, _ in pairs}
+    pairs = load_pairs(os.path.expanduser(args.manifest), args.base)
 
     # Restorable files are first moved to unique temp names so swaps within a folder are safe.
     staged, gone, conflicts = [], 0, 0
@@ -48,28 +51,48 @@ def main() -> None:
         if not os.path.exists(cur):
             gone += 1
             continue
-        # The original path may be occupied by another file of this manifest that is also being restored.
-        if os.path.exists(orig) and orig not in currents:
-            conflicts += 1
-            print("CONFLICT (original path already exists):", orig)
-            continue
         staged.append((cur, orig))
 
-    restored = len(staged)
-    if not args.dry_run:
-        temps = []
+    # Iteratively prune conflicted entries so chain restores (A -> B, B -> C where C exists)
+    # do not assume a skipped entry will free its current path.
+    while True:
+        currents = {norm_path(cur) for cur, _ in staged}
+        next_staged = []
+        removed = False
         for cur, orig in staged:
-            tmp = os.path.join(os.path.dirname(cur), f"__tmp_restore_{uuid.uuid4().hex[:12]}")
-            shutil.move(cur, tmp)
-            temps.append((tmp, orig))
-        for tmp, orig in temps:
-            os.makedirs(os.path.dirname(orig), exist_ok=True)
-            if os.path.exists(orig):
-                print("CONFLICT (left at temp name):", tmp, "->", orig)
+            # The original path may be occupied by another staged file of this manifest.
+            if os.path.exists(orig) and norm_path(orig) not in currents:
                 conflicts += 1
-                restored -= 1
+                print("CONFLICT (original path already exists):", orig)
+                removed = True
                 continue
-            shutil.move(tmp, orig)
+            next_staged.append((cur, orig))
+        staged = next_staged
+        if not removed:
+            break
+
+    restored = len(staged)
+    if not args.dry_run and staged:
+        stage1, stage2 = [], []
+        try:
+            for cur, _ in staged:
+                tmp = os.path.join(os.path.dirname(cur), f"__tmp_restore_{uuid.uuid4().hex[:12]}")
+                shutil.move(cur, tmp)
+                stage1.append((cur, tmp))
+            for (_, tmp), (_, orig) in zip(stage1, staged):
+                parent = os.path.dirname(orig)
+                if parent:
+                    os.makedirs(parent, exist_ok=True)
+                if os.path.exists(orig):
+                    raise FileExistsError(f"CONFLICT (original path already exists): {orig}")
+                shutil.move(tmp, orig)
+                stage2.append((tmp, orig))
+        except Exception:
+            for tmp, orig in reversed(stage2):
+                shutil.move(orig, tmp)
+            for cur, tmp in reversed(stage1):
+                shutil.move(tmp, cur)
+            raise
 
     action = "Would restore" if args.dry_run else "Restored"
     print(f"{action}: {restored}, Already removed/moved: {gone}, Conflicts: {conflicts}")

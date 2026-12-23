@@ -76,9 +76,11 @@ def main() -> None:
     parser.add_argument("--out", required=True, help="Output scratch directory for JSON manifests")
     parser.add_argument("--shards", type=int, default=6, help="Number of disjoint shards")
     args = parser.parse_args()
+    target = os.path.expanduser(args.target)
+    out_dir = os.path.expanduser(args.out)
 
-    os.makedirs(args.out, exist_ok=True)
-    entries = sorted(os.listdir(args.target))
+    os.makedirs(out_dir, exist_ok=True)
+    entries = sorted(os.listdir(target))
 
     subdirs = []
     tagged_files = []
@@ -88,7 +90,7 @@ def main() -> None:
     for name in entries:
         if name == ".DS_Store":
             continue
-        full = os.path.join(args.target, name)
+        full = os.path.join(target, name)
         if os.path.isdir(full):
             count = sum(1 for x in os.listdir(full) if x != ".DS_Store")
             subdirs.append({"name": name, "item_count": count})
@@ -106,12 +108,12 @@ def main() -> None:
     # SHA-256 hashing for exact duplicates
     tagged_hashes: dict[str, list[str]] = defaultdict(list)
     for name in tagged_files:
-        tagged_hashes[sha256_file(os.path.join(args.target, name))].append(name)
+        tagged_hashes[sha256_file(os.path.join(target, name))].append(name)
 
     matched_tagged = []
     untagged_by_hash: dict[str, list[str]] = defaultdict(list)
     for name in untagged_images:
-        h = sha256_file(os.path.join(args.target, name))
+        h = sha256_file(os.path.join(target, name))
         if h in tagged_hashes:
             matched_tagged.append({"untagged": name, "matched_tagged": tagged_hashes[h][0], "sha256": h})
         else:
@@ -129,15 +131,15 @@ def main() -> None:
     unique_untagged.sort()
     shards = build_balanced_shards(unique_untagged, args.shards)
 
-    with open(os.path.join(args.out, "exact_dups.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "exact_dups.json"), "w", encoding="utf-8") as f:
         json.dump({"matched_tagged": matched_tagged, "within_untagged": within_untagged}, f, ensure_ascii=False, indent=2)
 
-    with open(os.path.join(args.out, "non_images.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "non_images.json"), "w", encoding="utf-8") as f:
         json.dump(non_images, f, ensure_ascii=False, indent=2)
 
     shard_info = []
     for i, shard_files in enumerate(shards, 1):
-        shard_path = os.path.join(args.out, f"shard_{i}.json")
+        shard_path = os.path.join(out_dir, f"shard_{i}.json")
         with open(shard_path, "w", encoding="utf-8") as f:
             json.dump(shard_files, f, ensure_ascii=False, indent=2)
         shard_info.append({
@@ -148,7 +150,7 @@ def main() -> None:
         })
 
     summary = {
-        "target": args.target,
+        "target": target,
         "total_top_level_files": len(tagged_files) + len(untagged_images) + len(non_images),
         "tagged_count": len(tagged_files),
         "untagged_image_count": len(untagged_images),
@@ -160,7 +162,7 @@ def main() -> None:
         "subdirs_untouched": subdirs,
         "shards": shard_info,
     }
-    with open(os.path.join(args.out, "scan_summary.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "scan_summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -34,8 +34,12 @@ function run(argv) {
                 const dup = list[j];
                 if (apply) {
                     try {
-                        if (dup.count > 0 && dup.count > keep.count) {
-                            Photos.add(dup.ref.mediaItems(), { to: keep.ref });
+                        if (dup.count > 0) {
+                            const items = dup.ref.mediaItems();
+                            const CHUNK = 100;
+                            for (let c = 0; c < items.length; c += CHUNK) {
+                                Photos.add(items.slice(c, c + CHUNK), { to: keep.ref });
+                            }
                         }
                         Photos.delete(dup.ref);
                         actions.push({ type: "merged_and_deleted", ymd, removed: dup.name, kept: keep.name });

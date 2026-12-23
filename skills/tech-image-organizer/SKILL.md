@@ -127,7 +127,7 @@ python3 scripts/scan_and_shard.py \
 
 ### Step 2：檢視待整理圖片內容（含縮圖總覽表與人物識別搜尋）
 - **少量圖片（≤ 30 張）**：直接用 `read_file` 逐批（每批 5–10 張）讀取原圖辨識。
-- **大量圖片（> 30 張）**：先用 [make_contact_sheets.py](./scripts/make_contact_sheets.py) 將每個分片每 16 張合成帶編號與原檔名標籤的縮圖總覽表（Contact Sheet），批次檢視大幅節省時間與上下文：
+- **大量圖片（> 30 張）**：先用 [make_contact_sheets.py](./scripts/make_contact_sheets.py)（需安裝 `Pillow` / `PIL`，如 `pip install Pillow`）將每個分片每 16 張合成帶編號與原檔名標籤的縮圖總覽表（Contact Sheet），批次檢視大幅節省時間與上下文：
   ```bash
   python3 scripts/make_contact_sheets.py \
     --target ~/Pictures/技術 \
