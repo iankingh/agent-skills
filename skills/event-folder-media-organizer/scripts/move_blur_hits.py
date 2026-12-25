@@ -13,7 +13,7 @@ import argparse
 import json
 import os
 import re
-import shutil
+from move_manifest import move_with_manifest
 
 REVIEW_DIRS = {"_模糊待確認", "模糊待確認2", "模糊待確認3", "模糊待確認4", "重複待刪除"}
 
@@ -64,23 +64,13 @@ def main() -> None:
         manifest.append(rec)
 
     if not args.dry_run:
-        os.makedirs(dest_dir, exist_ok=True)
-        done = []
-        for rec in manifest:
-            shutil.move(rec["src"], rec["dst"])
-            done.append(rec)
-            # Keep the manifest current so an interrupted run can still be restored.
-            if len(done) % 50 == 0:
-                with open(args.manifest, "w", encoding="utf-8") as f:
-                    json.dump(done, f, ensure_ascii=False, indent=2)
-
-    with open(args.manifest, "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        move_with_manifest(args.manifest, manifest)
 
     action = "Planned (dry run)" if args.dry_run else "Moved"
     print(f"Hits: {len(hits)}, {action}: {len(manifest)}, missing: {missing}, skipped: {skipped}")
     print(f"Review folder: {dest_dir}")
-    print(f"Manifest written: {args.manifest}")
+    if not args.dry_run:
+        print(f"Manifest written: {args.manifest}")
 
 
 if __name__ == "__main__":

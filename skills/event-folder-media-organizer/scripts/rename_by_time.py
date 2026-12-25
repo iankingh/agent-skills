@@ -117,7 +117,7 @@ def main() -> None:
     parser.add_argument("--base", default=os.path.expanduser("~/Pictures/Pictures"))
     parser.add_argument("--times", required=True, help="JSON output from extract_media_times.swift")
     parser.add_argument("--manifest", required=True, help="Output CSV restore manifest path")
-    parser.add_argument("--dry-run", action="store_true", help="Write the planned manifest only; do not rename")
+    parser.add_argument("--dry-run", action="store_true", help="Only report the plan; do not rename")
     args = parser.parse_args()
 
     base = os.path.expanduser(args.base)
@@ -143,11 +143,6 @@ def main() -> None:
         plan[folder] = ops
 
     rows = [op for ops in plan.values() for op in ops]
-    with open(args.manifest, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-
     for folder in skipped:
         print(f"SKIP (not a YYYYMMDD event folder): {folder}")
     for folder, issues in blocked.items():
@@ -156,11 +151,17 @@ def main() -> None:
     if args.dry_run:
         print(f"Dry run: {len(plan)} folders / {len(rows)} files would be renamed")
     else:
+        with open(args.manifest, "x", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            w.writerows(rows)
+            f.flush()
+            os.fsync(f.fileno())
         for folder, ops in plan.items():
             apply_folder(os.path.join(base, folder), ops)
         print(f"Folders updated: {len(plan)}")
         verify(base)
-    print(f"Manifest written: {args.manifest}")
+        print(f"Manifest written: {args.manifest}")
 
 
 if __name__ == "__main__":
